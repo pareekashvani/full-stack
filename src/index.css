@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gray-15: #262626;
+  --color-bg-dark: #141414;
+  --color-header-bg: #1A1A1A;
+  --color-header-top-bg: #1A1A1A;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #999999;
+  --color-accent-purple: #9572FC;
+
+  --font-sans: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
