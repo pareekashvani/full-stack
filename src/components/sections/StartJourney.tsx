@@ -1,19 +1,16 @@
-import React from 'react';
+import { type FC } from 'react';
+import Button from '../common/Button';
 
-const StartJourney: React.FC = () => {
+const StartJourney: FC = () => {
     return (
-        <section className="py-[60px] px-10 border-t border-b border-white/5 bg-[#141414] relative overflow-hidden w-full max-sm:px-5 max-sm:py-10">
+        <section className="py-section px-10 border-t border-b border-white/5 bg-bg-dark relative overflow-hidden w-full max-sm:px-5 max-sm:py-10">
             {/* Background Pattern */}
             <div
-                className="absolute inset-0 w-full h-full opacity-30 pointer-events-none"
-                style={{
-                    backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px)',
-                    backgroundSize: '40px 40px'
-                }}
+                className="absolute inset-0 w-full h-full opacity-30 pointer-events-none bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:40px_40px]"
             />
 
             {/* Gradient Overlay for aesthetic */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#141414] via-transparent to-[#141414] pointer-events-none"></div>
+            <div className="absolute inset-0 bg-gradient-to-r from-bg-dark via-transparent to-bg-dark pointer-events-none"></div>
 
             <div className="max-w-[1400px] mx-auto relative z-10 flex justify-between items-center gap-10 max-md:flex-col max-md:text-center max-md:gap-8">
                 <div className="flex flex-col gap-4 max-w-[800px]">
@@ -25,9 +22,9 @@ const StartJourney: React.FC = () => {
                     </p>
                 </div>
 
-                <button className="bg-accent-purple text-white px-8 py-4 rounded-[10px] font-medium text-base hover:bg-[#7A52E0] transition-colors whitespace-nowrap box-border max-md:w-full">
+                <Button variant="primary" size="lg" className="rounded-[10px] whitespace-nowrap max-md:w-full">
                     Explore Properties
-                </button>
+                </Button>
             </div>
         </section>
     );

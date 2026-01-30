@@ -2,14 +2,27 @@
 
 @theme {
   --color-gray-15: #262626;
+  --color-gray-666: #666;
   --color-bg-dark: #141414;
+  --color-bg-card: #1A1A1A;
   --color-header-bg: #1A1A1A;
   --color-header-top-bg: #1A1A1A;
   --color-text-primary: #FFFFFF;
   --color-text-secondary: #999999;
   --color-accent-purple: #9572FC;
+  --color-accent-purple-hover: #7A52E0;
+  --color-accent-gold: #FFD700;
 
-  --font-sans: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --spacing-section: 60px;
+  --spacing-card-gap: 30px;
+  --text-stat: 32px;
+
+  --font-sans: "Inter",
+    system-ui,
+    Avenir,
+    Helvetica,
+    Arial,
+    sans-serif;
 }
 
 body {
