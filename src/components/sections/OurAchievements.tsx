@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import Card from '../common/Card';
 import { ACHIEVEMENTS } from '../../data';
@@ -28,4 +28,4 @@ const OurAchievements: FC = () => {
     );
 };
 
-export default OurAchievements;
+export default memo(OurAchievements);

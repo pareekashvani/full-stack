@@ -1,4 +1,4 @@
-import { type FC, type ReactNode } from 'react';
+import { type FC, type ReactNode, memo } from 'react';
 
 interface CardProps {
     /** The content to be rendered inside the card */
@@ -46,4 +46,4 @@ const Card: FC<CardProps> = ({
     );
 };
 
-export default Card;
+export default memo(Card);

@@ -1,4 +1,4 @@
-import { type FC, type ReactNode } from 'react';
+import { type FC, type ReactNode, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import { FaStar, FaGraduationCap, FaUserFriends } from 'react-icons/fa';
 import { VALUES } from '../../data';
@@ -49,4 +49,4 @@ const OurValues: FC = () => {
     );
 };
 
-export default OurValues;
+export default memo(OurValues);

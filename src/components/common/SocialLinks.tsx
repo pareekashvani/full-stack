@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import { FaFacebookF, FaLinkedinIn, FaTwitter, FaYoutube } from 'react-icons/fa';
 import { SOCIAL_LINKS } from '../../constants';
 import Button from './Button';
@@ -41,4 +41,4 @@ const SocialLinks: FC<SocialLinksProps> = ({ className = '' }) => {
     );
 };
 
-export default SocialLinks;
+export default memo(SocialLinks);

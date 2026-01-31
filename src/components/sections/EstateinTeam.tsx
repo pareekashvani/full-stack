@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import Card from '../common/Card';
 import Button from '../common/Button';
@@ -59,4 +59,4 @@ const EstateinTeam: FC = () => {
     );
 };
 
-export default EstateinTeam;
+export default memo(EstateinTeam);

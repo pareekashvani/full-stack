@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import handHouseImg from '../../assets/hand-house.png';
 import { JOURNEY_STATS } from '../../data';
@@ -45,4 +45,4 @@ const OurJourney: FC = () => {
     );
 };
 
-export default OurJourney;
+export default memo(OurJourney);

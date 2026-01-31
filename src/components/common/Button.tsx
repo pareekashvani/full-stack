@@ -1,4 +1,4 @@
-import { type FC, type ReactNode, type ElementType, type ButtonHTMLAttributes, type AnchorHTMLAttributes } from 'react';
+import { type FC, type ReactNode, type ElementType, type ButtonHTMLAttributes, type AnchorHTMLAttributes, memo } from 'react';
 
 type BaseProps = {
     variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'icon';
@@ -64,4 +64,4 @@ const Button: FC<ButtonProps> = ({
     );
 };
 
-export default Button;
+export default memo(Button);

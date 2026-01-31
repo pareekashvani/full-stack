@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import Card from '../common/Card';
 import Button from '../common/Button';
@@ -85,4 +85,4 @@ const OurClients: FC = () => {
     );
 };
 
-export default OurClients;
+export default memo(OurClients);

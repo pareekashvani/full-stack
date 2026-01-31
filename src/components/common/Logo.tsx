@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import { BRAND } from '../../constants';
 
 interface LogoProps {
@@ -25,4 +25,4 @@ const Logo: FC<LogoProps> = ({ className = '', showText = true }) => {
     );
 };
 
-export default Logo;
+export default memo(Logo);

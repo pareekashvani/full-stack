@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import { FOOTER_LINKS } from '../../../constants';
 
 const FooterLinks: FC = () => {
@@ -57,4 +57,4 @@ const FooterLinks: FC = () => {
     );
 };
 
-export default FooterLinks;
+export default memo(FooterLinks);

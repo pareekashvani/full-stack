@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import Button from '../common/Button';
 
 const StartJourney: FC = () => {
@@ -30,4 +30,4 @@ const StartJourney: FC = () => {
     );
 };
 
-export default StartJourney;
+export default memo(StartJourney);

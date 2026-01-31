@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import Logo from '../../common/Logo';
 import Button from '../../common/Button';
 import { NAVIGATION_ITEMS } from '../../../constants';
@@ -27,4 +27,4 @@ const Navigation: FC = () => {
     );
 };
 
-export default Navigation;
+export default memo(Navigation);

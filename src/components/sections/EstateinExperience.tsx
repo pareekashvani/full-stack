@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import Card from '../common/Card';
 import { EXPERIENCE_STEPS } from '../../data';
@@ -35,4 +35,4 @@ const EstateinExperience: FC = () => {
     );
 };
 
-export default EstateinExperience;
+export default memo(EstateinExperience);

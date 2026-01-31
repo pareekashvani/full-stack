@@ -12,8 +12,8 @@ const Banner: FC<BannerProps> = ({ onClose }) => {
             className="bg-header-bg text-text-primary flex items-center justify-center py-3 px-5 text-sm relative border-b border-gray-15 bg-[repeating-linear-gradient(45deg,rgba(255,255,255,0.03)_0px,rgba(255,255,255,0.03)_1px,transparent_1px,transparent_10px)]"
         >
             <div className="flex-1 text-center flex items-center justify-center gap-2">
-                <span style={{ display: 'flex', alignItems: 'center' }}>
-                    <IoSparklesSharp style={{ marginRight: '8px' }} className="text-accent-gold" />
+                <span className="flex items-center">
+                    <IoSparklesSharp className="text-accent-gold mr-2" />
                     Discover Your Dream Property with Estatein
                 </span>
                 <span className="underline cursor-pointer ml-[5px]">Learn More</span>

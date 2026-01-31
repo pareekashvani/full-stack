@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import { FaPaperPlane } from 'react-icons/fa';
 import { HiOutlineMail } from 'react-icons/hi';
 import Logo from '../../common/Logo';
@@ -29,4 +29,4 @@ const NewsletterForm: FC = () => {
     );
 };
 
-export default NewsletterForm;
+export default memo(NewsletterForm);

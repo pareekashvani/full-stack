@@ -1,4 +1,4 @@
-import { type FC } from 'react';
+import { type FC, memo } from 'react';
 import FourPointStar from './FourPointStar';
 
 interface SectionHeaderProps {
@@ -36,4 +36,4 @@ const SectionHeader: FC<SectionHeaderProps> = ({
     );
 };
 
-export default SectionHeader;
+export default memo(SectionHeader);
