@@ -1,12 +1,40 @@
-import { type FC, memo } from 'react';
+import { type FC, memo, useState, useEffect } from 'react';
 import SectionHeader from '../common/SectionHeader';
 import Card from '../common/Card';
 import Button from '../common/Button';
 import { FaTwitter } from 'react-icons/fa';
 import { IoPaperPlaneOutline } from 'react-icons/io5';
-import { TEAM_MEMBERS } from '../../data';
+import { getTeamMembers, type TeamMember } from '../../services/teamService';
 
 const EstateinTeam: FC = () => {
+    const [teamMembers, setTeamMembers] = useState<TeamMember[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const fetchTeam = async () => {
+            try {
+                const data = await getTeamMembers();
+                console.log('Fetched Team Data:', data);
+                setTeamMembers(data);
+            } catch (err) {
+                setError('Failed to load team members.');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+
+        fetchTeam();
+    }, []);
+
+    if (loading) {
+        return <div className="text-center py-10 text-white">Loading team...</div>;
+    }
+
+    if (error) {
+        return <div className="text-center py-10 text-red-500">{error}</div>;
+    }
 
     return (
         <section className="py-section px-10 bg-bg-dark text-text-primary w-full max-sm:px-5 max-sm:py-10">
@@ -20,23 +48,31 @@ const EstateinTeam: FC = () => {
 
                 {/* Team Grid */}
                 <div className="grid grid-cols-4 gap-card-gap max-lg:grid-cols-2 max-sm:grid-cols-1">
-                    {TEAM_MEMBERS.map((member) => (
+                    {teamMembers.map((member) => (
                         <Card key={member.id} padding="sm" className="flex flex-col items-center gap-5 relative">
                             <div className="w-full aspect-square rounded-[20px] relative overflow-visible">
                                 <img
-                                    src={member.image}
-                                    alt={`${member.name}, ${member.role} at Estatein`}
+                                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(member.name || 'Team Member')}&background=random&size=200`}
+                                    alt={`${member.name || 'Team Member'}, ${member.designation || 'Estatein Team'} at Estatein`}
                                     loading="lazy"
                                     className="w-full h-full object-cover rounded-[20px]"
                                 />
-                                <div className="absolute -bottom-[15px] left-1/2 -translate-x-1/2 bg-accent-purple text-white w-10 h-10 rounded-full flex items-center justify-center text-lg border-4 border-bg-card">
-                                    <FaTwitter aria-hidden="true" />
-                                </div>
+                                {member.twitter && (
+                                    <a
+                                        href={member.twitter}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="absolute -bottom-[15px] left-1/2 -translate-x-1/2 bg-accent-purple text-white w-10 h-10 rounded-full flex items-center justify-center text-lg border-4 border-bg-card hover:bg-accent-purple/80 transition-colors"
+                                        aria-label={`${member.name || 'Member'}'s Twitter`}
+                                    >
+                                        <FaTwitter aria-hidden="true" />
+                                    </a>
+                                )}
                             </div>
 
                             <div className="text-center mt-2.5">
-                                <h3 className="text-xl font-semibold m-0 text-text-primary">{member.name}</h3>
-                                <p className="text-sm text-text-secondary mt-1">{member.role}</p>
+                                <h3 className="text-xl font-semibold m-0 text-text-primary">{member.name || 'Team Member'}</h3>
+                                <p className="text-sm text-text-secondary mt-1">{member.designation || 'Estatein Team'}</p>
                             </div>
 
                             <div className="w-full flex bg-white/10 rounded-[50px] px-4 py-1.5 items-center mt-auto">
